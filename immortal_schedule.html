@@ -33,7 +33,7 @@
 <header class="hero"><h1>불멸단 R.M.D</h1><p>REVENGE · MYTH · DARCI</p></header>
 <section class="week-controller" aria-label="주차 선택">
 <button type="button" class="week-arrow" id="prevWeek" aria-label="이전 주차">‹</button>
-<div class="week-summary"><strong id="weekTitle">불멸단 1주차</strong><span id="weekRange">2026.07.13 ~ 2026.07.19</span></div>
+<div class="week-summary"><strong id="weekTitle">불멸단 1주차</strong><span id="weekRange">2026.12.07 ~ 2026.12.13</span></div>
 <button type="button" class="week-arrow" id="nextWeek" aria-label="다음 주차">›</button>
 </section>
 <div class="week-dots" id="weekDots" aria-label="주차 바로가기"></div>
@@ -42,7 +42,7 @@
 <div><div class="notice-title">이번 주 필수 공지</div><ul class="notice-list" id="desktopNoticeList"></ul></div>
 <div class="legend"><div class="notice-title">일정 안내</div><div class="legend-row"><span class="vault">🛡</span> 금고방어</div><div class="legend-row"><span class="corvus">👿</span> 코르부스 탐험</div><div class="legend-row"><span class="blade">⚔</span> 칼날의 절야</div><div class="legend-row"><span class="kaion">🔥</span> 카이온의 시련</div></div>
 </section>
-<section class="mobile-schedule" id="mobileSchedule"><div class="mobile-day-nav"><button type="button" class="day-arrow" id="prevDay" aria-label="이전 요일">‹</button><div class="day-heading"><strong id="mobileDayName">수요일</strong><span id="mobileDayDate">07.15</span></div><button type="button" class="day-arrow" id="nextDay" aria-label="다음 요일">›</button></div><div class="mobile-card-list" id="mobileCardList"></div><div class="mobile-notice"><div class="notice-title">이번 주 필수 공지</div><ul class="notice-list" id="mobileNoticeList"></ul></div></section>
+<section class="mobile-schedule" id="mobileSchedule"><div class="mobile-day-nav"><button type="button" class="day-arrow" id="prevDay" aria-label="이전 요일">‹</button><div class="day-heading"><strong id="mobileDayName">월요일</strong><span id="mobileDayDate">12.07</span></div><button type="button" class="day-arrow" id="nextDay" aria-label="다음 요일">›</button></div><div class="mobile-card-list" id="mobileCardList"></div><div class="mobile-notice"><div class="notice-title">이번 주 필수 공지</div><ul class="notice-list" id="mobileNoticeList"></ul></div></section>
 <div class="back-link-wrap"><a href="index.html" class="back-link">메인으로 돌아가기</a></div>
 </main>
 <script>
@@ -415,12 +415,59 @@ items:{
 }
 ];
   
-const weeks=[
-{title:'불멸단 1주차',range:'2026.07.13 ~ 2026.07.19',days:week1Days,notices:['불멸 1주차 3일간 진행되는 불멸자의 시험 진행','주간 퀘스트 총 60개 완료','지배력 인장 구매 후 불멸 기여','연합 전 인원 금고템 선택 금지 — 금고템은 올랜덤 방식으로 진행','카이온 각 클랜별 스케줄 확인 — 정시 출발']},
-{title:'불멸단 2주차',range:'2026.07.20 ~ 2026.07.26',days:week2Days,notices:[,'주간 퀘스트 총 60개 완료','지배력 인장 구매 후 불멸 기여','연합 전 인원 금고템 선택 금지 — 금고템은 올랜덤 방식으로 진행','카이온 일정은 08:00, 21:00, 22:00, 23:00 선착순']},
-{title:'불멸단 3주차',range:'2026.07.27 ~ 2026.08.02',days:week3Days,notices:[,'주간 퀘스트 총 60개 완료','지배력 인장 구매 후 불멸 기여','연합 전 인원 금고템 선택 금지 — 금고템은 올랜덤 방식으로 진행','카이온 일정은 08:00, 20:00, 21:00, 22:00, 23:00 선착순']},
-  {title:'불멸단 4주차',range:'2026.08.03 ~ 2026.08.09',days:week4Days,notices:[,'주간 퀘스트 총 60개 완료','지배력 인장 구매 후 불멸 기여','연합 전 인원 금고템 선택 금지 — 금고템은 올랜덤 방식으로 진행','카이온 일정은 08:00, 20:30, 21:30, 22:00, 23:00 선착순']}
+const scheduleStart = Date.UTC(2026, 11, 7); // 2026년 12월 7일 (월)
+const dayMs = 24 * 60 * 60 * 1000;
+const weekDays = [week1Days, week2Days, week3Days, week4Days];
+
+const weekNotices = [
+  [
+    '불멸 1주차 3일간 진행되는 불멸자의 시험 진행',
+    '주간 퀘스트 총 60개 완료',
+    '지배력 인장 구매 후 불멸 기여',
+    '연합 전 인원 금고템 선택 금지 — 금고템은 올랜덤 방식으로 진행',
+    '카이온 각 클랜별 스케줄 확인 — 정시 출발'
+  ],
+  [
+    '주간 퀘스트 총 60개 완료',
+    '지배력 인장 구매 후 불멸 기여',
+    '연합 전 인원 금고템 선택 금지 — 금고템은 올랜덤 방식으로 진행',
+    '카이온 일정은 08:00, 21:00, 22:00, 23:00 선착순'
+  ],
+  [
+    '주간 퀘스트 총 60개 완료',
+    '지배력 인장 구매 후 불멸 기여',
+    '연합 전 인원 금고템 선택 금지 — 금고템은 올랜덤 방식으로 진행',
+    '카이온 일정은 08:00, 20:00, 21:00, 22:00, 23:00 선착순'
+  ],
+  [
+    '주간 퀘스트 총 60개 완료',
+    '지배력 인장 구매 후 불멸 기여',
+    '연합 전 인원 금고템 선택 금지 — 금고템은 올랜덤 방식으로 진행',
+    '카이온 일정은 08:00, 20:30, 21:30, 22:00, 23:00 선착순'
+  ]
 ];
+
+const weeks = weekDays.map((days, weekIndex) => {
+  days.forEach((day, dayIndex) => {
+    const offset = weekIndex * 7 + dayIndex;
+    const fullDate = new Date(scheduleStart + offset * dayMs)
+      .toISOString()
+      .slice(0, 10);
+
+    day.fullDate = fullDate;                         // 2027-01-03
+    day.date = fullDate.slice(5).replace('-', '.'); // 01.03
+  });
+
+  const start = days[0].fullDate.replaceAll('-', '.');
+  const end = days[6].fullDate.replaceAll('-', '.');
+
+  return {
+    title: `불멸단 ${weekIndex + 1}주차`,
+    range: `${start} ~ ${end}`,
+    days,
+    notices: weekNotices[weekIndex]
+  };
+});
 
 function localDateString(date){const y=date.getFullYear();const m=String(date.getMonth()+1).padStart(2,'0');const d=String(date.getDate()).padStart(2,'0');return `${y}-${m}-${d}`}
 function initialPosition(){const today=localDateString(new Date());for(let w=0;w<weeks.length;w++){const d=weeks[w].days.findIndex(day=>day.fullDate===today);if(d!==-1)return{week:w,day:d}}const js=new Date().getDay();return{week:0,day:js===0?6:js-1}}
